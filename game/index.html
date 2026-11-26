@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpine Courier</title>
+<meta name="theme-color" content="#132c32">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game" aria-label="Alpine Courier: fly a small prop plane through the alpine valley, pass the glowing rings in order then land on the runway"></canvas>
+<div id="grain"></div>
+<header id="topbar">
+  <div class="brand"><svg viewBox="0 0 50 36" aria-hidden="true"><path d="M2 31 19 5l9 14 6-9 14 21H2Zm14-9 4-6 4 6" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M2 35h46" stroke="currentColor" stroke-width="2"/></svg><div>ALPINE COURIER<small>VALLEY AIR SERVICE</small></div></div>
+  <div class="top-center"><span class="live-dot"></span> OBERFELD VALLEY <span class="divider">/</span> 06:40 LOCAL <span class="weather">WIND 240 / 04 KTS</span></div>
+  <div class="top-actions"><button id="sound" title="Toggle sound (M)">SOUND ON</button><button id="pause" title="Pause (P)">II</button></div>
+</header>
+<main id="overlay">
+  <section id="telemetry" aria-label="Flight telemetry">
+    <div><span>AIRSPEED</span><strong id="speed">000</strong><small>KTS</small></div>
+    <div><span>ALTITUDE MSL</span><strong id="altitude">0081</strong><small>FT</small></div>
+    <div><span>HEADING</span><strong id="heading">000</strong><small>DEG</small></div>
+  </section>
+  <section id="mission-hud">
+    <div class="mission-heading"><span id="phase">01 / DEPARTURE</span><span id="timer">00:00</span></div>
+    <h2 id="objective">The morning mail run</h2>
+    <div id="ring-progress" aria-label="Eight ordered checkpoints"></div>
+    <div class="mission-meta"><span id="ring-count">0 / 8 CHECKPOINTS</span><strong id="score">00000 PTS</strong></div>
+    <canvas id="map" width="460" height="190" aria-label="Route map"></canvas>
+    <div class="map-caption"><span>OBERFELD / ROUND TRIP</span><span>8.4 KM</span></div>
+  </section>
+  <div id="target-label"><span id="target-arrow">v</span><strong id="target-name">PINE CLIMB</strong><small id="target-distance">1.4 KM</small></div>
+  <div id="flight-message"><span class="radio-icon">)))</span><span id="message-text"></span></div>
+  <div id="warning" role="alert"></div>
+  <div id="camera-label">CAM 01 / CHASE</div>
+  <section id="title-card" class="dialog">
+    <div class="eyebrow"><span class="stamp">AC / 08</span> A LITTLE PLANE. A LONG WAY HOME.</div>
+    <h1>ALPINE<br><span>COURIER</span></h1>
+    <p>Carry the morning mail over the mountain.<br>Eight checkpoints. One careful landing.</p>
+    <div class="dispatch"><span>DISPATCH 001</span><strong>Oberfeld round trip</strong><small>Clear skies. Cold air. Precious cargo.</small></div>
+    <div class="mission-options" aria-label="Mission difficulty"><button id="standard" class="selected">SCENIC ROUTE</button><button id="express">EXPRESS / 4 MIN</button></div>
+    <button id="start" class="primary">READY FOR DEPARTURE <span>&rarr;</span></button>
+    <div class="title-foot"><span>KEYBOARD + MOUSE</span><span id="best">BEST 00000</span></div>
+  </section>
+  <section id="pause-card" class="dialog hidden"><div class="eyebrow">HOLDING PATTERN</div><h2>Take a breath.</h2><p>Your sortie is paused.</p><button id="resume" class="primary">RESUME FLIGHT <span>&rarr;</span></button><button id="restart-pause" class="secondary">RESTART SORTIE</button></section>
+  <section id="result-card" class="dialog hidden"><div id="result-eyebrow" class="eyebrow">DELIVERY CONFIRMED / OBERFELD</div><h2 id="result-title">Welcome<br>home, courier.</h2><p id="result-copy">All eight checkpoints. All the mail. One soft landing.</p><div class="result-total"><span>SORTIE SCORE</span><strong id="result-score">3,948</strong><small id="result-grade">PRECISION LANDING</small></div><div id="result-details"></div><button id="again" class="primary">FLY ANOTHER SORTIE <span>&rarr;</span></button></section>
+  <button id="help-toggle" title="Show flight controls">? FLIGHT NOTES</button>
+  <section id="help" class="hidden"><h3>YOUR COURIER CHECKLIST</h3><p><b>1.</b> Hold W for full throttle. At 60 knots, hold Down to lift the nose.</p><p><b>2.</b> Left / Right bank. Up / Down lower / raise the nose. The aircraft trims level when released.</p><p><b>3.</b> Fly through the amber checkpoints in order. Retract gear G and flaps F after takeoff.</p><p><b>4.</b> Return south to runway 18. Gear down, flaps down, 65-80 knots. Descend gently with Up, then level out.</p><p>W / S throttle - A / D bank - Q / E rudder - B hold brakes - C camera - P pause - R restart - M mute</p></section>
+</main>
+<footer id="cockpit">
+  <div class="panel-tag"><strong>AC-08</strong><span>UTILITY / SINGLE</span><small id="airframe">AIRFRAME 100%</small></div>
+  <canvas id="instruments" aria-label="Artificial horizon, airspeed, altimeter, compass, vertical speed, throttle and fuel gauges"></canvas>
+  <div class="configuration"><button id="gear-button" class="active">GEAR <span id="gear-state">DOWN</span></button><button id="flaps-button" class="active">FLAPS <span id="flaps-state">DOWN</span></button><div id="brake-state">BRAKE RELEASED</div></div>
+</footer>
+<div id="key-strip"><span><b>W S</b> THROTTLE</span><span><b>ARROWS</b> PITCH / BANK</span><span><b>Q E</b> RUDDER</span><span><b>G F</b> GEAR / FLAPS</span><span><b>C</b> CAMERA</span><span><b>P</b> PAUSE</span></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
